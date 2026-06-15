@@ -199,8 +199,10 @@ async function runSearch(startDate, endDate, partySize) {
         count = 0;
       }
 
-      appendCard(park, count, startDate, endDate, partySize);
-      totalAvailable += count;
+      if (count > 0) {
+        appendCard(park, count, startDate, endDate, partySize);
+        totalAvailable += count;
+      }
       completed++;
 
       const pct = 10 + (completed / parks.length) * 88;
@@ -214,7 +216,10 @@ async function runSearch(startDate, endDate, partySize) {
 
     const nights = nightsBetween(startDate, endDate);
     const nightLabel = nights === 1 ? '1 night' : `${nights} nights`;
-    resultsTitle.textContent = 'Available Parks';
+    const availCount = resultsGrid.children.length;
+    resultsTitle.textContent = availCount > 0
+      ? `${availCount} Park${availCount === 1 ? '' : 's'} with Availability`
+      : 'No availability found';
     resultsMeta.textContent =
       `${fmtDate(startDate)} – ${fmtDate(endDate)} · ${nightLabel} · Party of ${partySize} · ${parks.length} parks checked`;
 
