@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WA Campground Finder</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="tent-emoji">&#9978;</span>
+      <h1>WA Campground Finder</h1>
+      <p class="tagline">Search Washington State Parks for available campsites</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <form id="search-form" class="search-form">
+        <div class="form-group">
+          <label for="arrival">Arrival Date</label>
+          <input type="date" id="arrival" name="arrival" required />
+        </div>
+        <div class="form-group">
+          <label for="departure">Departure Date</label>
+          <input type="date" id="departure" name="departure" required />
+        </div>
+        <div class="form-group">
+          <label for="party-size">Party Size</label>
+          <select id="party-size" name="partySize">
+            <option value="1">1 person</option>
+            <option value="2" selected>2 people</option>
+            <option value="3">3 people</option>
+            <option value="4">4 people</option>
+            <option value="5">5 people</option>
+            <option value="6">6 people</option>
+            <option value="7">7 people</option>
+            <option value="8">8 people</option>
+            <option value="9">9 people</option>
+            <option value="10">10 people</option>
+            <option value="11">11 people</option>
+            <option value="12">12 people</option>
+          </select>
+        </div>
+        <button type="submit" id="search-btn" class="search-btn">
+          Search Parks
+        </button>
+      </form>
+    </section>
+
+    <section id="progress-section" class="progress-section hidden">
+      <div class="progress-bar-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="progress-text" class="progress-text">Loading parks&hellip;</p>
+    </section>
+
+    <section id="error-section" class="error-section hidden">
+      <div class="error-card">
+        <h2>Something went wrong</h2>
+        <p id="error-message"></p>
+        <div id="cors-info" class="cors-info hidden">
+          <strong>CORS / proxy issue detected.</strong>
+          Make sure the Rails server is running so that API requests are proxied
+          through <code>/api/*</code> rather than going directly to GoingToCamp.
+        </div>
+      </div>
+    </section>
+
+    <section id="results-section" class="results-section hidden">
+      <div class="results-header">
+        <h2 id="results-title">Available Parks</h2>
+        <p id="results-meta" class="results-meta"></p>
+      </div>
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data from <a href="https://washington.goingtocamp.com" target="_blank" rel="noopener">washington.goingtocamp.com</a></p>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
